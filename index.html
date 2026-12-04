@@ -1,0 +1,174 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خزنة المطبخ</title>
+<meta name="theme-color" content="#0c2f33">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* petrol vault shell, saffron action colour, thermal-label codes */
+:root{--bg:#edf2f1;--panel:#fff;--fg:#102426;--muted:#5a7072;--line:#d5e0df;--shell:#0c2f33;--shellfg:#eef8f6;--accent:#f2a81d;--on:#241700;--soft:#f4f8f7;--ok:#137a45;--warn:#8f5b00;--bad:#bd2c22;--shadow:0 6px 20px rgb(12 47 51/.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#071719;--panel:#0f2528;--fg:#e7f3f1;--muted:#93adae;--line:#21403f;--shell:#0d3136;--soft:#142e31;--ok:#63d598;--warn:#f3bd5b;--bad:#ff8d83;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2{font-family:Cairo,Tahoma,sans-serif;margin:0;line-height:1.45}h1{font-size:20px;font-weight:900}h2{font-size:17px}
+header{background:var(--shell);color:var(--shellfg);padding:calc(14px + env(safe-area-inset-top)) 16px 38px;border-radius:0 0 26px 26px}
+header>div{max-width:560px;margin:auto;display:flex;align-items:center;gap:12px}header svg{width:38px;height:38px;color:var(--accent)}
+#who{flex:1;font-size:13px;line-height:1.4}#sub{opacity:.75}.card form{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0 0;margin:0}#out{background:transparent;color:inherit;border-color:rgb(255 255 255/.25);min-height:38px;padding:4px 14px}
+#app{max-width:560px;margin:-24px auto 0;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}nav:empty{display:none}
+nav button{flex:1;max-width:96px;display:grid;justify-items:center;gap:2px;border:0;background:transparent;padding:4px 0;font-size:11.5px;color:var(--muted)}
+nav button svg{width:44px;height:28px;padding:3px 11px;border-radius:99px;pointer-events:none}nav button.on{color:var(--fg)}nav button.on svg{background:var(--accent);color:var(--on)}
+button,input,select,textarea,.btn{font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:11px 14px;width:100%;min-width:0;min-height:46px}
+button,.btn{cursor:pointer;font-weight:700;width:auto;text-align:center}.main{background:var(--accent);color:var(--on);border-color:var(--accent)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+form,.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px;margin-bottom:14px;box-shadow:var(--shadow);position:relative}
+label{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}label>input,label>select,label>textarea{color:var(--fg)}
+.line{border-top:1px solid var(--line);padding-top:12px}.muted{color:var(--muted);font-size:13.5px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.view{position:relative;background:#06191b;border-radius:16px;min-height:200px;overflow:hidden;display:grid;align-content:center}
+.view i{height:76px;margin:0 22%;opacity:.55;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 8px,transparent 8px 14px)}
+.view::after{content:"";position:absolute;inset-inline:12%;top:50%;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);pointer-events:none}
+.view:has(video) i{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{display:grid;place-content:center}
+.res{border:2px solid currentColor}.res>div,.res>ol{color:var(--fg)}.res h2::before{content:"✓";display:grid;place-content:center;width:52px;height:52px;border-radius:50%;border:3px solid currentColor;font-size:26px;margin-bottom:8px}
+.res.warn h2::before{content:"!"}.res.bad h2::before{content:"✕"}.res h2{display:grid;justify-items:center;text-align:center}
+ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}li{counter-increment:s;display:flex;gap:10px;background:var(--soft);padding:10px 12px;border-radius:12px}li::before{content:counter(s);font-weight:700;color:var(--warn)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.stats .card{margin:0;gap:0}.stats b{font:900 30px Cairo,Tahoma}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
+.pill{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 10px}
+.code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:13.5px}
+#msg{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:528px;margin:auto;padding:12px 16px;border-radius:14px;background:var(--panel);border:2px solid currentColor;font-weight:700;z-index:6;text-align:center}#msg:empty{display:none}
+#reader{width:100%}canvas{max-width:100%;background:#fff;justify-self:center;border-radius:12px}
+dialog{border:0;border-radius:20px;padding:0;width:min(92vw,400px);background:transparent;color:var(--fg)}dialog::backdrop{background:rgb(4 18 20/.65)}dialog form{margin:0}
+@media(prefers-reduced-motion:no-preference){.view::after{animation:sweep 2.4s ease-in-out infinite alternate}@keyframes sweep{from{transform:translateY(-55px)}to{transform:translateY(55px)}}}
+.wide{width:100%;display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:14px;min-height:56px}.wide svg{width:26px;height:26px}
+dialog{max-height:92vh;overflow:auto}dialog .card{margin:0}dialog .view{min-height:150px}
+.tile{display:grid;justify-items:start;width:100%;text-align:start}.tile .muted{font-weight:500}.two button{width:100%}
+.gal{display:block;width:100%}
+@media print{body *{visibility:hidden}#lbl{visibility:visible;position:fixed;top:0;left:0;width:60mm;border-radius:0}}
+</style></head><body><header><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7.500 8v8M10.500 8v8M13 8v8M16.500 8v8"/></svg><span id="who"><h1>خزنة المطبخ</h1><span id="sub">وصفاتك محفوظة</span></span><button id="out" hidden>خروج</button></div></header>
+<div id="app"><main id="main"></main></div><nav id="nav" aria-label="الأقسام"></nav><div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="filebox" style="position:fixed;top:-9999px;width:400px;height:300px"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),main=$("#main");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const latin=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/٫/g,".");
+let me=null,cam=null;try{me=JSON.parse(sessionStorage.me||"null")}catch{}
+let timer;function say(t,c="ok"){$("#msg").textContent=t;$("#msg").className=c;clearTimeout(timer);timer=setTimeout(()=>$("#msg").textContent="",4500)}
+const icon=d=>`<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const ICONS={dash:"M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z",scan:"M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 9v6M11 9v6M14 9v6M17 9v6",prep:"M4 9h16l-2 11H6zM9 9a3 3 0 0 1 6 0",recipes:"M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6",stock:"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c3 1 4 3 4 6",log:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"};
+function ask(title,field){return new Promise(res=>{const d=$("#dlg");d.innerHTML=`<form method="dialog"><h2>${esc(title)}</h2>${field?`<input id="ans" inputmode="decimal" aria-label="${esc(title)}" autocomplete="off">`:""}<div class="two"><button class="main" value="y">تأكيد</button><button value="n" formnovalidate>إلغاء</button></div></form>`;d.returnValue="n";d.onclose=()=>res(d.returnValue==="y"?(field?$("#ans").value.trim():true):null);d.showModal()})}
+async function api(a,d={}){let r,j;try{r=await fetch("/api/"+a,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(me?.token||"")},body:JSON.stringify(d)});j=await r.json()}catch{say("ماكو اتصال بالخادم","bad");throw 0}
+ if(!r.ok){if(r.status===401&&me){signout()}say(j.error,"bad");throw 0}return j}
+function signout(){me=null;sessionStorage.removeItem("me");stop().then(start)}
+$("#out").onclick=async()=>{try{await api("logout")}catch{}signout()};
+const input=(n,t,x="")=>`<label>${t}<input name="${n}" ${x}></label>`;
+const pinput=n=>input(n,"رمز الدخول (أرقام)",'type="password" inputmode="numeric" autocomplete="off" required');
+const options=(l,sel)=>'<option value="">اختار…</option>'+l.map(([v,t])=>`<option value="${esc(v)}" ${v==sel?"selected":""}>${esc(t)}</option>`).join("");
+function form(el,fn){el.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(el));for(const k in d)if(!["name","alias","steps","title"].includes(k))d[k]=latin(d[k]);const b=el.querySelector(".main");b.disabled=true;try{await fn(d)}catch(x){if(x)console.error(x)}b.disabled=false}}
+function enter(j){me=j;sessionStorage.me=JSON.stringify(j);say("");start()}
+
+async function start(){
+ $("#nav").innerHTML="";$("#out").hidden=!me;api("status").then(s=>{if(s.title){$("#who h1").textContent=s.title}}).catch(()=>{});$("#sub").textContent=me?me.name+" · "+{owner:"مالك",prep:"محضّر",cook:"طباخ"}[me.role]:"وصفاتك محفوظة";
+ if(!me){const s=await api("status");main.innerHTML=`<form id="f"><h2>${s.setup?"إنشاء حساب المالك":"تسجيل الدخول"}</h2>${s.setup?input("key","مفتاح التهيئة (يطلع بشاشة الخادم)","required"):""}${input("name","اسم المستخدم","required")}${pinput("pin")}<button class="main">دخول</button></form>`;
+  form($("#f"),async d=>enter(await api(s.setup?"setup":"login",d)));return}
+ const tabs=me.role==="owner"?{dash:"لوحة",scan:"مسح",prep:"تحضير",recipes:"وصفات",stock:"مخزن"}:me.role==="prep"?{scan:"مسح",prep:"تحضير"}:{scan:"مسح"};
+ $("#nav").innerHTML=Object.entries(tabs).map(([k,t])=>`<button data-t="${k}">${icon(ICONS[k])}${t}</button>`).join("");
+ $("#nav").onclick=e=>{const t=e.target.dataset.t;if(t){say("");go(t)}};go(me.role==="owner"?"dash":"scan")}
+const SUB=["users","log","batches","settings","audit"];
+async function go(t){await stop();const nav=SUB.includes(t)?"dash":t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===nav));main.innerHTML="";try{await views[t]();if(SUB.includes(t)){main.insertAdjacentHTML("afterbegin",'<button class="wide" id="back">رجوع للوحة التحكم</button>');$("#back").onclick=()=>go("dash")}}catch(x){if(x)console.error(x)}}
+async function stop(){const c=cam;cam=null;if(c){try{await c.stop()}catch{}try{c.clear()}catch{}}}
+const reader=(id="reader")=>{const F=Html5QrcodeSupportedFormats;return new Html5Qrcode(id,{formatsToSupport:[F.CODE_128,F.CODE_39,F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.ITF,F.QR_CODE],verbose:false})};
+async function decode(file){
+ if(window.BarcodeDetector){try{const r=await new BarcodeDetector().detect(await createImageBitmap(file));if(r.length)return r[0].rawValue}catch{}}
+ if(!window.Html5Qrcode)throw new Error("lib");return await reader("filebox").scanFile(file,false)}
+async function pick(e,found,fail){const f=e.target.files[0];e.target.value="";if(!f)return;await stop();let c;try{c=await decode(f)}catch{return fail("ما انقرأ الباركود من الصورة. اختار صورة أوضح وقريبة، أو اكتب الرقم.")}found(c)}
+function scanBarcode(title,skip){return new Promise(res=>{const d=$("#dlg");let result=null;
+ d.innerHTML=`<div class="card"><h2>${esc(title)}</h2><div class="view"><i></i><div id="rx"></div></div><div id="rxmsg" class="warn" role="status"></div><button type="button" class="main live">افتح الكاميرا</button><label class="btn gal">ارفع صورة من الاستوديو<input class="pick" type="file" accept="image/*" hidden></label><label>أو اكتب رقم الباركود<input id="manual" inputmode="numeric" dir="ltr" autocomplete="off"></label><div class="two"><button type="button" class="ok-btn">متابعة</button><button type="button" class="cancel">إلغاء</button></div>${skip?'<button type="button" class="skip">استلام بدون باركود</button>':""}</div>`;
+ const done=v=>{result=v;d.close()},fail=t=>{const m=d.querySelector("#rxmsg");if(m)m.textContent=t};
+ d.onclose=async()=>{await stop();d.innerHTML="";res(result)};
+ const live=async()=>{if(!window.Html5Qrcode)return fail("ما تحمّلت مكتبة المسح. اكتب الرقم.");await stop();try{cam=reader("rx");let hit=false;await cam.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:110}},c=>{if(hit)return;hit=true;navigator.vibrate?.(80);done({code:c})});if(!d.open)stop()}catch{cam=null;fail("الكاميرا ما انفتحت. تحتاج رابط https وإذن الكاميرا. تگدر تكتب الرقم.")}};
+ d.querySelector(".live").onclick=live;
+ d.querySelector(".pick").onchange=e=>pick(e,c=>{if(d.open)done({code:c})},fail);
+ d.querySelector(".ok-btn").onclick=()=>{const c=latin(d.querySelector("#manual").value).trim();c?done({code:c}):fail("امسح أو اكتب الرقم")};
+ d.querySelector(".cancel").onclick=()=>done(null);
+ if(skip)d.querySelector(".skip").onclick=()=>done({code:""});
+ d.showModal();if(getComputedStyle(d.querySelector(".live")).display!=="none")live()})}
+function quantity(code,item,pack,items){return new Promise(res=>{const d=$("#dlg");let result=null;
+ d.innerHTML=`<div class="card"><h2>${item?"استلام: "+esc(item.name):"باركود جديد"}</h2>${code?`<div class="code">${esc(code)}</div>`:""}${item?"":`<label>اربطه بمادة<select id="qi">${options(items.map(i=>[i.id,i.name]))}</select></label><label>أو اسم مادة جديدة<input id="qn"></label><label>حد التنبيه للمادة الجديدة (غ)<input id="qm" inputmode="decimal" value="0"></label>`}<div class="two"><label>وزن العبوة (غ)<input id="qp" inputmode="decimal" value="${pack||""}"></label><label>عدد العبوات<input id="qc" inputmode="decimal" value="1"></label></div><b id="qt"></b><div class="two"><button type="button" class="main ok-btn">أضف للمخزن</button><button type="button" class="cancel">إلغاء</button></div></div>`;
+ const v=id=>latin(d.querySelector(id)?.value??"").trim(),total=()=>{const t=Number(v("#qp"))*Number(v("#qc"));d.querySelector("#qt").textContent=t>0?"المجموع "+(+t.toFixed(1))+" غ":""};
+ d.oninput=total;total();d.onclose=()=>{d.oninput=null;d.innerHTML="";res(result)};
+ d.querySelector(".cancel").onclick=()=>d.close();
+ d.querySelector(".ok-btn").onclick=()=>{const q={barcode:code,pack:v("#qp"),count:v("#qc"),id:item?item.id:Number(v("#qi"))||null,name:v("#qn"),min:v("#qm")||0};if(!(Number(q.pack)>0&&Number(q.count)>0))return say("اكتب الوزن والعدد","bad");if(!q.id&&!q.name)return say("اختار مادة أو اكتب اسم جديد","bad");result=q;d.close()};
+ d.showModal();if(!pack)d.querySelector(item?"#qp":"#qi").focus()})}
+async function receive(target){const s=await api("recipes"),found=await scanBarcode(target?"امسح باركود "+target.name:"امسح باركود المادة المستلمة",!!target);if(!found)return;
+ const b=s.barcodes.find(x=>x.code===found.code),owner=b&&s.items.find(i=>i.id===b.item);
+ if(target&&b&&b.item!==target.id)return say("غلط، هذا الباركود يخص "+(owner?.name||"مادة ثانية"),"bad");
+ const q=await quantity(found.code,target||owner,b?.pack,s.items);if(!q)return;const r=await api("stockin",q);await go("stock");say("انضاف "+(+r.added.toFixed(1))+" غ للمخزن")}
+
+const views={
+scan(){main.innerHTML=`<div class="card"><h2>امسح باركود الكيس</h2><div class="view"><i></i><div id="reader"></div></div><button class="main" id="live">افتح الكاميرا</button><label class="btn gal">ارفع صورة من الاستوديو<input class="pick" type="file" accept="image/*" hidden></label><form id="f">${input("code","أو اكتب الكود",'dir="ltr" autocomplete="off" required')}<button class="main">تحقق</button></form></div><div id="res"></div>`;
+ const check=async code=>{const r=await api("scan",{code});$("#res").innerHTML=`<div class="card res ${r.level}"><h2>${esc(r.status)}</h2><div class="code">${esc(r.code)}</div>${r.steps?`<div><b>${esc(r.alias)}</b> · ${Math.round(r.grams)} غ · صالح لغاية <span class="code">${esc(r.exp)}</span></div><ol>${r.steps.split("\n").filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`;$("#res").scrollIntoView({behavior:"smooth"});navigator.vibrate?.(r.level==="ok"?80:[200,80,200])};
+ form($("#f"),d=>check(d.code));
+ $("#live").onclick=async()=>{if(!window.Html5Qrcode)return say("ما تحمّلت مكتبة المسح. تأكد من النت.","bad");await stop();try{cam=reader();let done=false;await cam.start({facingMode:"environment"},{fps:10,qrbox:{width:260,height:120}},async c=>{if(done)return;done=true;await stop();check(c).catch(()=>{})})}catch{cam=null;say("الكاميرا ما انفتحت. تحتاج رابط https وإذن الكاميرا. تگدر تكتب الكود.","bad")}};
+ main.querySelector(".pick").onchange=e=>pick(e,c=>check(c).catch(()=>{}),t=>say(t,"bad"));
+ if(getComputedStyle($("#live")).display!=="none")$("#live").click()},
+async prep(){const[{recipes,items},all]=await Promise.all([api("recipes"),api("batches")]),batches=all.batches.filter(b=>!b.voided).slice(0,30);const it=Object.fromEntries(items.map(i=>[i.id,i]));
+ main.innerHTML=`<form id="f"><h2>تحضير خلطة وإنشاء باركود</h2><label>الوصفة<select id="r">${options(recipes.map(r=>[r.id,r.code+" · "+r.name]))}</select></label>${input("mult","عدد الوجبات",'id="m" inputmode="decimal" value="1"')}<div id="w"></div><button class="main">أنشئ الباركود</button></form><div id="label"></div><div class="card"><h2>آخر الدفعات</h2>${batches.map((b,i)=>`<div class="row line"><span class="code">${esc(b.code)}</span><button data-i="${i}">الليبل</button></div>`).join("")||'<div class="muted">بعد ماكو</div>'}</div>`;
+ const weigh=()=>{const r=recipes.find(x=>x.id==$("#r").value),m=Number(latin($("#m").value))||0;$("#w").innerHTML=r?r.ing.map(x=>`<label class="line">${esc(it[x.item]?.name)}: المطلوب ${+(x.g*m).toFixed(1)} غ (±${r.tol}%)<input class="w" data-t="${x.g*m}" data-tol="${r.tol}" inputmode="decimal" placeholder="الوزن الفعلي" required><span></span></label>`).join(""):""};
+ $("#r").onchange=$("#m").oninput=weigh;
+ $("#w").oninput=e=>{const x=e.target,t=+x.dataset.t,a=Number(latin(x.value)),d=a-t,ok=Math.abs(d)<=t*x.dataset.tol/100+1e-9,s=x.nextElementSibling;s.textContent=ok?"مضبوط":(d<0?"ناقص ":"زايد ")+Math.abs(d).toFixed(1)+" غ";s.className=ok?"ok":"bad"};
+ form($("#f"),async d=>{const b=await api("batch",{recipe:Number($("#r").value),mult:d.mult,weights:[...document.querySelectorAll(".w")].map(x=>latin(x.value))});await go("prep");say("انخصمت المواد وانشأ الباركود");label(b)});
+ main.querySelectorAll("[data-i]").forEach(x=>x.onclick=()=>label(batches[x.dataset.i]))},
+async recipes(){const{recipes,items}=await api("recipes");const names=Object.fromEntries(items.map(i=>[i.id,i.name]));
+ main.innerHTML=recipes.map(r=>`<div class="card"><div class="row"><h2>${esc(r.code)} · ${esc(r.name)}</h2><span><button data-e="${r.id}">عدّل</button> <button data-d="${r.id}">احذف</button></span></div>${r.ing.map(x=>`<div class="line">${esc(names[x.item])}: ${x.g} غ</div>`).join("")}</div>`).join("")+`<div id="ed"></div>`;
+ const edit=(r={})=>{$("#ed").innerHTML=`<form id="f"><h2>${r.id?"تعديل وصفة":"وصفة جديدة"}</h2>${input("name","الاسم الحقيقي (سري)",`value="${esc(r.name)}" required`)}${input("code","الكود مثل SP-07",`value="${esc(r.code)}" dir="ltr" required`)}${input("alias","الاسم اللي يشوفه الطباخ",`value="${esc(r.alias)}" required`)}${input("shelf","الصلاحية بالأيام",`value="${r.shelf??""}" inputmode="numeric" required`)}${input("tol","سماحية الوزن %",`value="${r.tol??2}" inputmode="decimal" required`)}<div id="ings"></div><button type="button" id="add">ضيف مادة</button><label>خطوات الطباخ (بدون أسماء المكونات السرية)<textarea name="steps" rows="4" required>${esc(r.steps)}</textarea></label><button class="main">احفظ</button></form>`;
+  const add=(x={})=>$("#ings").insertAdjacentHTML("beforeend",`<div class="row ing line"><select>${options(items.map(i=>[i.id,i.name]),x.item)}</select><input inputmode="decimal" placeholder="غرام للوجبة" value="${x.g??""}"></div>`);
+  (r.ing||[{}]).forEach(add);$("#add").onclick=()=>add();
+  form($("#f"),async d=>{d.id=r.id;d.ing=[...document.querySelectorAll(".ing")].map(e=>({item:Number(e.children[0].value),g:latin(e.children[1].value)})).filter(x=>x.item||x.g);await api("recipe",d);await go("recipes");say("انحفظت الوصفة")})};
+ edit();main.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{edit(recipes.find(r=>r.id==b.dataset.e));$("#ed").scrollIntoView()});
+ main.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!await ask("تحذف الوصفة؟"))return;await api("delrecipe",{id:+b.dataset.d});go("recipes")})},
+async stock(){const{items}=await api("recipes"); const low=items.filter(i=>i.balance<=i.min).length;
+ main.innerHTML=`<div class="stats"><div class="card"><span class="muted">المواد</span><b>${items.length}</b></div><div class="card ${low?"bad":"ok"}"><span class="muted">تحتاج شراء</span><b>${low}</b></div></div><button class="main wide" id="rcv">${icon(ICONS.scan)} استلام بمسح الباركود</button><div class="card"><h2>المخزن</h2>${items.map(i=>{const l=i.balance<=i.min,w=Math.min(100,i.balance/Math.max(i.min*4,i.balance&&!i.min?i.balance:1)*100);return `<div class="line"><div class="row"><span><b>${esc(i.name)}</b><br>${+i.balance.toFixed(1)} غ ${l?'<span class="pill bad">قليل</span>':""}</span><span><button data-ed="${i.id}">تعديل</button> <button data-id="${i.id}">استلام</button></span></div><div class="bar ${l?"bad":"ok"}"><i style="width:${w}%"></i></div></div>`}).join("")||'<div class="muted">المخزن فارغ. ضيف أول مادة جوه.</div>'}</div><form id="f"><h2>مادة جديدة</h2>${input("name","اسم المادة","required")}<div class="two">${input("balance","الكمية (غ)",'inputmode="decimal" required')}${input("min","حد التنبيه (غ)",'inputmode="decimal" required')}</div><button class="main">ضيف المادة</button></form><div id="ied"></div>`;
+ const{barcodes}=await api("recipes");main.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>editItem(items.find(i=>i.id==b.dataset.ed),barcodes));
+ form($("#f"),async d=>{await api("item",d);go("stock")});
+ $("#rcv").onclick=()=>receive().catch(()=>{});
+ main.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>receive(items.find(i=>i.id==b.dataset.id)).catch(()=>{}))},
+async users(){const{users}=await api("users");const roles={owner:"مالك",prep:"محضّر",cook:"طباخ"};
+ main.innerHTML=`<div class="card"><h2>المستخدمين</h2>${users.map(u=>`<div class="row line"><span>${esc(u.name)} · ${roles[u.role]}${u.active?"":" · موقوف"}</span><span><button data-u="${u.id}">تعديل</button> <button data-p="${u.id}">رمز جديد</button> <button data-o="${u.id}">${u.active?"وقّف":"فعّل"}</button></span></div>`).join("")}</div><form id="f"><h2>مستخدم جديد</h2>${input("name","الاسم","required")}<label>الدور<select name="role"><option value="cook">طباخ (يمسح فقط)</option><option value="prep">محضّر (يشوف المقادير)</option><option value="owner">مالك (كل شي)</option></select></label>${pinput("pin")}<button class="main">أنشئ المستخدم</button></form><div id="ued"></div>`;
+ main.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>editUser(users.find(u=>u.id==b.dataset.u)));
+ form($("#f"),async d=>{await api("user",d);await go("users");say("انشأ المستخدم")});
+ main.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{await api("toggle",{id:+b.dataset.o});go("users")});
+ main.querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{const p=await ask("الرمز الجديد (6 أرقام أو أكثر)",true);if(p){await api("resetpin",{id:+b.dataset.p,pin:latin(p)});say("تغير الرمز")}})},
+async log(){const{log}=await api("log");main.innerHTML=`<div class="card"><h2>سجل المسح</h2>${log.map(l=>`<div class="line"><b>${esc(l.name)}</b> · ${esc(l.status)}<br><span class="code muted">${esc(l.code)}</span> <span class="muted">${new Date(l.at*1000).toLocaleString("en-GB",{timeZone:"Asia/Baghdad"})}</span></div>`).join("")||'<div class="muted">بعد ماكو</div>'}</div>`}
+};
+const roleOptions=sel=>options([["cook","طباخ (يمسح فقط)"],["prep","محضّر (يشوف المقادير)"],["owner","مالك (كل شي)"]],sel);
+function editItem(i,barcodes){const mine=barcodes.filter(b=>b.item===i.id);
+ $("#ied").innerHTML=`<form id="ef"><h2>تعديل: ${esc(i.name)}</h2>${input("name","اسم المادة",`value="${esc(i.name)}" required`)}<div class="two">${input("balance","الرصيد الفعلي (غ)",`value="${+i.balance.toFixed(1)}" inputmode="decimal" required`)}${input("min","حد التنبيه (غ)",`value="${i.min}" inputmode="decimal" required`)}</div>${mine.map((b,n)=>`<div class="row line"><span class="code">${esc(b.code)}</span><button type="button" data-bc="${n}">احذف الباركود</button></div>`).join("")}<button class="main">احفظ التعديل</button><button type="button" id="rm" class="bad">احذف المادة</button></form>`;
+ form($("#ef"),async d=>{await api("edititem",{...d,id:i.id});await go("stock");say("انحفظ التعديل")});
+ $("#rm").onclick=async()=>{if(!await ask("تحذف المادة "+i.name+"؟"))return;try{await api("delitem",{id:i.id});go("stock")}catch{}};
+ $("#ied").querySelectorAll("[data-bc]").forEach(x=>x.onclick=async()=>{if(!await ask("تحذف الباركود؟"))return;await api("delbarcode",{code:mine[x.dataset.bc].code});go("stock")});
+ $("#ied").scrollIntoView()}
+function editUser(u){$("#ued").innerHTML=`<form id="ef"><h2>تعديل: ${esc(u.name)}</h2>${input("name","الاسم",`value="${esc(u.name)}" required`)}<label>الدور<select name="role">${roleOptions(u.role)}</select></label><button class="main">احفظ التعديل</button></form>`;
+ form($("#ef"),async d=>{await api("edituser",{...d,id:u.id});if(u.name===me.name){me.name=d.name;enter(me)}else{await go("users");say("انحفظ التعديل")}});$("#ued").scrollIntoView()}
+const when=t=>new Date(t*1000).toLocaleString("en-GB",{timeZone:"Asia/Baghdad"});
+Object.assign(views,{
+async dash(){const d=await api("dashboard"),s=d.stats,tile=(t,n,to,c="")=>`<button class="card tile ${c}" data-go="${to}"><span class="muted">${t}</span><b>${n}</b></button>`;
+ main.innerHTML=`<div class="stats">${tile("مسحات اليوم",s.scans,"log")}${tile("مرفوضة اليوم",s.rejected,"log",s.rejected?"bad":"ok")}${tile("أكياس صالحة",s.valid,"batches")}${tile("مواد قليلة",d.low.length,"stock",d.low.length?"bad":"ok")}</div>
+ <div class="card"><h2>التنبيهات</h2>${d.low.map(i=>`<div class="line"><span class="pill bad">قليل</span> ${esc(i.name)}: ${+i.balance.toFixed(1)} غ</div>`).join("")}${d.expiring.map(b=>`<div class="line"><span class="pill warn">قرب ينتهي</span> ${esc(b.alias)} <span class="code">${esc(b.code)}</span> بتاريخ <span class="code">${esc(b.exp)}</span></div>`).join("")}${d.low.length||d.expiring.length?"":'<div class="muted">ماكو تنبيهات</div>'}</div>
+ <div class="card"><h2>الإدارة</h2><div class="two">${[["users","المستخدمين ("+s.users+")"],["recipes","الوصفات ("+s.recipes+")"],["stock","المخزن ("+s.items+")"],["batches","الدفعات"],["log","سجل المسح"],["audit","سجل التعديلات"],["settings","الإعدادات"],["prep","دفعة جديدة"]].map(([k,t])=>`<button data-go="${k}">${t}</button>`).join("")}</div></div>`;
+ main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))},
+async batches(){const{batches}=await api("batches");main.innerHTML=`<div id="label"></div><div class="card"><h2>الدفعات</h2>${batches.map((b,i)=>`<div class="line"><div><b>${esc(b.alias)}</b> · ${Math.round(b.grams)} غ ${b.voided?'<span class="pill bad">ملغى</span>':""}</div><div class="code">${esc(b.code)}</div><div class="row"><span class="muted">ينتهي <span class="code">${esc(b.exp)}</span></span>${b.voided?"":`<span><button data-l="${i}">الليبل</button> <button data-v="${i}">ألغِ</button></span>`}</div></div>`).join("")||'<div class="muted">بعد ماكو دفعات</div>'}</div>`;
+ main.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>label(batches[x.dataset.l]));
+ main.querySelectorAll("[data-v]").forEach(x=>x.onclick=async()=>{if(!await ask("تلغي هذا الكيس؟ ما ترجع المواد للمخزن تلقائياً."))return;await api("void",{code:batches[x.dataset.v].code});go("batches")})},
+async settings(){const s=await api("settings");main.innerHTML=`<form id="f"><h2>الإعدادات</h2>${input("title","اسم المطعم أو التطبيق",`value="${esc(s.title)}" required`)}${input("warnDays","نبّهني قبل انتهاء الكيس (أيام)",`value="${esc(s.warnDays)}" inputmode="numeric" required`)}${input("sessionHours","مدة بقاء تسجيل الدخول (ساعات)",`value="${esc(s.sessionHours)}" inputmode="numeric" required`)}<button class="main">احفظ الإعدادات</button></form><div class="card" id="export"><h2>نسخة احتياطية</h2><div class="muted">الملف بيه الوصفات السرية. احفظه بمكان آمن.</div><button id="exp">نزّل النسخة</button></div>`;
+ form($("#f"),async d=>{await api("savesettings",d);$("#who h1").textContent=d.title;say("انحفظت الإعدادات")});
+ $("#exp").onclick=async()=>{const data=await api("export"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="kitchen-backup.json";a.click()}},
+async audit(){const{audit}=await api("audit");main.innerHTML=`<div class="card"><h2>سجل التعديلات</h2>${audit.map(a=>`<div class="line"><b>${esc(a.name)}</b> · ${esc(a.what)}<br><span class="muted code">${when(a.at)}</span></div>`).join("")||'<div class="muted">بعد ماكو</div>'}</div>`}
+});
+function label(b){$("#label").innerHTML='<div class="card"><canvas id="lbl"></canvas><button class="main" id="print">اطبع</button><button id="dl">نزّل صورة</button></div>';
+ const c=$("#lbl"),bar=document.createElement("canvas");if(window.JsBarcode)JsBarcode(bar,b.code,{format:"CODE128",height:90,width:2,margin:10});
+ c.width=Math.max(440,bar.width);c.height=240;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,240);x.fillStyle="#000";x.textAlign="center";x.direction="rtl";x.font="bold 23px Tahoma";x.fillText(b.alias+" · "+Math.round(b.grams)+" غ",c.width/2,32);
+ if(bar.width&&window.JsBarcode)x.drawImage(bar,(c.width-bar.width)/2,45);else{x.fillText(b.code,c.width/2,130);say("ما تحمّلت مكتبة الباركود","bad")}
+ x.font="17px Tahoma";x.fillText("تحضير ⁦"+b.made+"⁩  انتهاء ⁦"+b.exp+"⁩",c.width/2,228);
+ $("#print").onclick=()=>print();$("#dl").onclick=()=>{const a=document.createElement("a");a.href=c.toDataURL();a.download=b.code+".png";a.click()};c.scrollIntoView()}
+start().catch(()=>{});
+</script></body></html>
