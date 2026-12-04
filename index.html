@@ -1,48 +1,131 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>خزنة المطبخ</title>
-<meta name="theme-color" content="#0c2f33">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<meta name="theme-color" content="#14191B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
-/* petrol vault shell, saffron action colour, thermal-label codes */
-:root{--bg:#edf2f1;--panel:#fff;--fg:#102426;--muted:#5a7072;--line:#d5e0df;--shell:#0c2f33;--shellfg:#eef8f6;--accent:#f2a81d;--on:#241700;--soft:#f4f8f7;--ok:#137a45;--warn:#8f5b00;--bad:#bd2c22;--shadow:0 6px 20px rgb(12 47 51/.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#071719;--panel:#0f2528;--fg:#e7f3f1;--muted:#93adae;--line:#21403f;--shell:#0d3136;--soft:#142e31;--ok:#63d598;--warn:#f3bd5b;--bad:#ff8d83;--shadow:none;color-scheme:dark}}
+/* خزنة المطبخ — stainless steel surfaces, ink controls, saffron only for the scanner and the active tab,
+   solid verdict colours readable from across the kitchen */
+:root{--steel:#E3E7E6;--sheet:#fff;--sheet2:#F2F4F4;--ink:#14191B;--ink2:#56625F;--rule:#CCD3D2;--saffron:#F2B01E;--on-saffron:#2A1D00;
+--ok:#0B7A3B;--warn:#9A5700;--bad:#B8241A;--okbg:#E2F2E8;--warnbg:#FAEEDA;--badbg:#FAE4E1;
+--okfill:#0B7A3B;--warnfill:#9A5700;--badfill:#B8241A;--bar:#14191B;--barfg:#F1F4F3;
+--r:14px;--rs:10px;--font:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--steel:#0D1112;--sheet:#161C1E;--sheet2:#1E2628;--ink:#EBF0EF;--ink2:#9AA6A8;--rule:#2A3436;
+--ok:#55CF8D;--warn:#F2B54C;--bad:#FF8073;--okbg:#0F2719;--warnbg:#2B220F;--badbg:#30140F;--bar:#0A0E0F;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
-h1,h2{font-family:Cairo,Tahoma,sans-serif;margin:0;line-height:1.45}h1{font-size:20px;font-weight:900}h2{font-size:17px}
-header{background:var(--shell);color:var(--shellfg);padding:calc(14px + env(safe-area-inset-top)) 16px 38px;border-radius:0 0 26px 26px}
-header>div{max-width:560px;margin:auto;display:flex;align-items:center;gap:12px}header svg{width:38px;height:38px;color:var(--accent)}
-#who{flex:1;font-size:13px;line-height:1.4}#sub{opacity:.75}.card form{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 0 0;margin:0}#out{background:transparent;color:inherit;border-color:rgb(255 255 255/.25);min-height:38px;padding:4px 14px}
-#app{max-width:560px;margin:-24px auto 0;padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+html{background:var(--steel)}
+body{margin:0;background:var(--steel);color:var(--ink);font:400 16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2{margin:0;font-weight:700;line-height:1.35}h1{font-size:18px}h2{font-size:17.5px}
+b{font-weight:600}
+
+/* top bar */
+header{position:sticky;top:0;z-index:4;background:var(--bar);color:var(--barfg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header>div{max-width:640px;margin:auto;display:flex;align-items:center;gap:12px}
+header svg{width:34px;height:34px;color:var(--saffron);flex:none}
+#who{flex:1;min-width:0;line-height:1.35}#who h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sub{font-size:13px;opacity:.7}
+#out{background:transparent;color:inherit;border:1.5px solid rgb(255 255 255/.28);min-height:38px;padding:4px 14px;font-size:14px}
+
+#app{max-width:640px;margin:18px auto 0;padding:0 14px calc(110px + env(safe-area-inset-bottom))}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}nav:empty{display:none}
-nav button{flex:1;max-width:96px;display:grid;justify-items:center;gap:2px;border:0;background:transparent;padding:4px 0;font-size:11.5px;color:var(--muted)}
-nav button svg{width:44px;height:28px;padding:3px 11px;border-radius:99px;pointer-events:none}nav button.on{color:var(--fg)}nav button.on svg{background:var(--accent);color:var(--on)}
-button,input,select,textarea,.btn{font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:11px 14px;width:100%;min-width:0;min-height:46px}
-button,.btn{cursor:pointer;font-weight:700;width:auto;text-align:center}.main{background:var(--accent);color:var(--on);border-color:var(--accent)}button:disabled{opacity:.5}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-form,.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px;margin-bottom:14px;box-shadow:var(--shadow);position:relative}
-label{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}label>input,label>select,label>textarea{color:var(--fg)}
-.line{border-top:1px solid var(--line);padding-top:12px}.muted{color:var(--muted);font-size:13.5px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-.view{position:relative;background:#06191b;border-radius:16px;min-height:200px;overflow:hidden;display:grid;align-content:center}
-.view i{height:76px;margin:0 22%;opacity:.55;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 8px,transparent 8px 14px)}
-.view::after{content:"";position:absolute;inset-inline:12%;top:50%;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);pointer-events:none}
-.view:has(video) i{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>*{display:grid;place-content:center}
-.res{border:2px solid currentColor}.res>div,.res>ol{color:var(--fg)}.res h2::before{content:"✓";display:grid;place-content:center;width:52px;height:52px;border-radius:50%;border:3px solid currentColor;font-size:26px;margin-bottom:8px}
-.res.warn h2::before{content:"!"}.res.bad h2::before{content:"✕"}.res h2{display:grid;justify-items:center;text-align:center}
-ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}li{counter-increment:s;display:flex;gap:10px;background:var(--soft);padding:10px 12px;border-radius:12px}li::before{content:counter(s);font-weight:700;color:var(--warn)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.stats .card{margin:0;gap:0}.stats b{font:900 30px Cairo,Tahoma}
-.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
-.pill{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:0 10px}
-.code{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-size:13.5px}
-#msg{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:528px;margin:auto;padding:12px 16px;border-radius:14px;background:var(--panel);border:2px solid currentColor;font-weight:700;z-index:6;text-align:center}#msg:empty{display:none}
-#reader{width:100%}canvas{max-width:100%;background:#fff;justify-self:center;border-radius:12px}
-dialog{border:0;border-radius:20px;padding:0;width:min(92vw,400px);background:transparent;color:var(--fg)}dialog::backdrop{background:rgb(4 18 20/.65)}dialog form{margin:0}
-@media(prefers-reduced-motion:no-preference){.view::after{animation:sweep 2.4s ease-in-out infinite alternate}@keyframes sweep{from{transform:translateY(-55px)}to{transform:translateY(55px)}}}
-.wide{width:100%;display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:14px;min-height:56px}.wide svg{width:26px;height:26px}
-dialog{max-height:92vh;overflow:auto}dialog .card{margin:0}dialog .view{min-height:150px}
-.tile{display:grid;justify-items:start;width:100%;text-align:start}.tile .muted{font-weight:500}.two button{width:100%}
-.gal{display:block;width:100%}
-@media print{body *{visibility:hidden}#lbl{visibility:visible;position:fixed;top:0;left:0;width:60mm;border-radius:0}}
+.row>span:last-child:has(button){display:flex;gap:6px;flex-wrap:wrap}
+
+/* bottom tabs */
+nav{position:fixed;bottom:0;inset-inline:0;z-index:5;display:flex;justify-content:center;background:var(--bar);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}nav:empty{display:none}
+nav button{position:relative;flex:1;max-width:104px;min-height:56px;display:grid;justify-items:center;align-content:center;gap:3px;border:0;border-radius:var(--rs);background:transparent;padding:4px 0;font-size:12px;font-weight:500;color:#8F9C9E}
+nav button svg{width:24px;height:24px;pointer-events:none}
+nav button.on{color:#fff}nav button.on svg{color:var(--saffron)}
+nav button.on::before{content:"";position:absolute;top:-6px;inset-inline:30%;height:3px;border-radius:0 0 3px 3px;background:var(--saffron)}
+
+/* controls */
+button,input,select,textarea,.btn{font:inherit;color:inherit;border-radius:var(--rs);min-height:46px;min-width:0}
+input,select,textarea{width:100%;background:var(--sheet2);border:1.5px solid var(--rule);padding:10px 13px;color:var(--ink);transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgb(242 176 30/.45)}
+textarea{line-height:1.7;resize:vertical}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sheet);border:1.5px solid var(--rule);padding:8px 16px;font-weight:600;font-size:15px;text-align:center;color:var(--ink)}
+button:active{transform:translateY(1px)}
+button svg{width:22px;height:22px;flex:none}
+.main{background:var(--ink);color:var(--sheet);border-color:var(--ink);min-height:52px;font-size:16px}
+button.bad{background:var(--badbg);border-color:transparent;color:var(--bad)}
+button:disabled{opacity:.45;cursor:progress}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+
+/* panels */
+form,.card{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px;display:grid;gap:14px;margin-bottom:14px;position:relative}
+.card form{border:0;border-top:1px solid var(--rule);border-radius:0;padding:14px 0 0;margin:0}
+label{display:grid;gap:5px;font-size:14px;font-weight:500;color:var(--ink2)}
+.line{border-top:1px solid var(--rule);padding-top:12px}
+.muted{color:var(--ink2);font-size:14px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.hint{margin:-6px 0 0;color:var(--ink2);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{width:100%}
+.code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:13.5px;letter-spacing:.02em}
+
+/* scanner viewfinder */
+.view{position:relative;background:#0A0E0F;border-radius:var(--r);min-height:230px;overflow:hidden;display:grid;align-content:center}
+.view i{height:72px;margin:0 26%;opacity:.28;background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px,#fff 7px 8px,transparent 8px 14px)}
+.view::before{content:"";position:absolute;inset:22px 12%;pointer-events:none;z-index:1;
+ background:linear-gradient(var(--saffron),var(--saffron)) top right/26px 3px,linear-gradient(var(--saffron),var(--saffron)) top right/3px 26px,
+ linear-gradient(var(--saffron),var(--saffron)) top left/26px 3px,linear-gradient(var(--saffron),var(--saffron)) top left/3px 26px,
+ linear-gradient(var(--saffron),var(--saffron)) bottom right/26px 3px,linear-gradient(var(--saffron),var(--saffron)) bottom right/3px 26px,
+ linear-gradient(var(--saffron),var(--saffron)) bottom left/26px 3px,linear-gradient(var(--saffron),var(--saffron)) bottom left/3px 26px;background-repeat:no-repeat}
+.view::after{content:"";position:absolute;inset-inline:14%;top:50%;height:2px;background:var(--saffron);box-shadow:0 0 14px 2px rgb(242 176 30/.6);pointer-events:none;z-index:1}
+.view:has(video) i{display:none}
+#reader,#rx{width:100%}#reader video,#rx video{display:block;width:100%!important;height:auto}
+.gal{width:100%}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* verdict — the one loud thing in the app */
+.res{border:0;color:#fff;padding:26px 20px 20px;gap:14px;text-align:center}
+.res.ok{background:var(--okfill)}.res.warn{background:var(--warnfill)}.res.bad{background:var(--badfill)}
+.res h2{display:grid;justify-items:center;gap:12px;font-size:28px;line-height:1.25}
+.res h2::before{content:"✓";display:grid;place-content:center;width:72px;height:72px;border-radius:50%;border:3px solid #fff;font-size:36px;line-height:1}
+.res.warn h2::before{content:"!"}.res.bad h2::before{content:"✕"}
+.res .code{font-size:15px;opacity:.85}
+.res .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:15px}.res .facts b{font-size:19px}
+.res ol{text-align:start}
+.res li{background:rgb(255 255 255/.14)}.res li::before{color:#fff;background:rgb(0 0 0/.22)}
+.flash{animation:stamp .32s ease-out}
+@keyframes stamp{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+
+/* steps are a real sequence, so they are numbered */
+ol{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--sheet2);padding:11px 13px;border-radius:var(--rs);line-height:1.6}
+li::before{content:counter(s);flex:none;display:grid;place-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--sheet);font-size:13px;font-weight:700}
+
+/* figures strip */
+.ticket{display:grid;grid-template-columns:repeat(var(--n,4),1fr);background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.ticket>*{display:grid;align-content:start;gap:2px;padding:14px 14px 12px;border:0;border-radius:0;background:transparent;min-height:0;text-align:start;justify-items:start;font-weight:500;border-inline-start:1px solid var(--rule);position:relative}
+.ticket>*:first-child{border-inline-start:0}
+.ticket span{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.ticket b{font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.ticket .bad b{color:var(--bad)}.ticket .bad::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:var(--bad)}
+@media(max-width:420px){.ticket[style*="4"]{grid-template-columns:1fr 1fr}.ticket[style*="4"]>*:nth-child(3){border-inline-start:0}.ticket[style*="4"]>*:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* navigation list for admin pages */
+.menu{display:grid;margin:-4px 0 -8px}
+.menu button{justify-content:flex-start;gap:14px;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;padding:12px 2px;min-height:58px;font-weight:500;width:100%}
+.menu button:first-child{border-top:0}
+.menu svg{width:22px;height:22px;flex:none;color:var(--ink2)}
+.menu button:not(:has(em))::after{margin-inline-start:auto}
+.menu em{margin-inline-start:auto;font-style:normal;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.menu button::after{content:"‹";font-size:20px;color:var(--ink2);line-height:1}
+
+.bar{height:6px;border-radius:9px;background:var(--sheet2);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:currentColor;border-radius:9px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:1px 10px;vertical-align:1px}
+.pill.bad{background:var(--badbg)}.pill.warn{background:var(--warnbg)}.pill.ok{background:var(--okbg)}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--sheet),0 0 0 3px var(--rule);vertical-align:-1px;margin-inline-end:6px}
+.alert{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+
+#msg{position:fixed;inset-inline:16px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:560px;margin:auto;padding:13px 18px;border-radius:12px;background:var(--ink);color:var(--sheet);font-weight:600;z-index:6;text-align:center;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+#msg.bad{background:var(--badfill);color:#fff}#msg.ok{background:var(--okfill);color:#fff}#msg:empty{display:none}
+canvas{max-width:100%;background:#fff;justify-self:center;border-radius:8px;border:1px solid var(--rule)}
+dialog{border:0;border-radius:var(--r);padding:0;width:min(94vw,440px);max-height:92vh;overflow:auto;background:transparent;color:var(--ink)}
+dialog::backdrop{background:rgb(6 10 11/.7)}dialog form,dialog .card{margin:0}dialog .view{min-height:170px}
+.wide{width:100%;margin-bottom:14px;min-height:54px}.wide svg{width:24px;height:24px}
+#back{justify-content:flex-start;background:transparent;border:0;padding:0 2px;min-height:40px;margin-bottom:8px;color:var(--ink2);font-weight:500}
+#back::before{content:"›";font-size:22px;line-height:1}
+.empty{color:var(--ink2);font-size:14.5px;padding:6px 0}
+@media(prefers-reduced-motion:no-preference){.view::after{animation:sweep 2.2s ease-in-out infinite alternate}@keyframes sweep{from{transform:translateY(-62px)}to{transform:translateY(62px)}}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+@media print{body *{visibility:hidden}#lbl{visibility:visible;position:fixed;top:0;left:0;width:60mm;border:0;border-radius:0}}
 </style></head><body><header><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7.500 8v8M10.500 8v8M13 8v8M16.500 8v8"/></svg><span id="who"><h1>خزنة المطبخ</h1><span id="sub">وصفاتك محفوظة</span></span><button id="out" hidden>خروج</button></div></header>
 <div id="app"><main id="main"></main></div><nav id="nav" aria-label="الأقسام"></nav><div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="filebox" style="position:fixed;top:-9999px;width:400px;height:300px"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
@@ -54,7 +137,9 @@ const latin=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)
 let me=null,cam=null;try{me=JSON.parse(sessionStorage.me||"null")}catch{}
 let timer;function say(t,c="ok"){$("#msg").textContent=t;$("#msg").className=c;clearTimeout(timer);timer=setTimeout(()=>$("#msg").textContent="",4500)}
 const icon=d=>`<svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const ICONS={dash:"M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z",scan:"M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 9v6M11 9v6M14 9v6M17 9v6",prep:"M4 9h16l-2 11H6zM9 9a3 3 0 0 1 6 0",recipes:"M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6",stock:"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c3 1 4 3 4 6",log:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"};
+const ICONS={dash:"M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z",scan:"M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M7 9v6M11 9v6M14 9v6M17 9v6",prep:"M4 9h16l-2 11H6zM9 9a3 3 0 0 1 6 0",recipes:"M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6",stock:"M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 7M18 15c3 1 4 3 4 6",log:"M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",batches:"M3 12V4h8l10 10-8 8zM7.5 7.5h.01",audit:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",settings:"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"};
+const DAYS=[["الأحد","#1b1b1b"],["الاثنين","#2563c9"],["الثلاثاء","#e8c21b"],["الأربعاء","#d0302a"],["الخميس","#7a4b22"],["الجمعة","#2f9a4a"],["السبت","#ee7d1c"]];
+const dot=d=>{const x=DAYS[new Date(d+"T12:00:00").getDay()]||DAYS[0];return `<span class="dot" style="--c:${x[1]}" title="${x[0]}"></span>`};
 function ask(title,field){return new Promise(res=>{const d=$("#dlg");d.innerHTML=`<form method="dialog"><h2>${esc(title)}</h2>${field?`<input id="ans" inputmode="decimal" aria-label="${esc(title)}" autocomplete="off">`:""}<div class="two"><button class="main" value="y">تأكيد</button><button value="n" formnovalidate>إلغاء</button></div></form>`;d.returnValue="n";d.onclose=()=>res(d.returnValue==="y"?(field?$("#ans").value.trim():true):null);d.showModal()})}
 async function api(a,d={}){let r,j;try{r=await fetch("/api/"+a,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(me?.token||"")},body:JSON.stringify(d)});j=await r.json()}catch{say("ماكو اتصال بالخادم","bad");throw 0}
  if(!r.ok){if(r.status===401&&me){signout()}say(j.error,"bad");throw 0}return j}
@@ -63,18 +148,18 @@ $("#out").onclick=async()=>{try{await api("logout")}catch{}signout()};
 const input=(n,t,x="")=>`<label>${t}<input name="${n}" ${x}></label>`;
 const pinput=n=>input(n,"رمز الدخول (أرقام)",'type="password" inputmode="numeric" autocomplete="off" required');
 const options=(l,sel)=>'<option value="">اختار…</option>'+l.map(([v,t])=>`<option value="${esc(v)}" ${v==sel?"selected":""}>${esc(t)}</option>`).join("");
-function form(el,fn){el.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(el));for(const k in d)if(!["name","alias","steps","title"].includes(k))d[k]=latin(d[k]);const b=el.querySelector(".main");b.disabled=true;try{await fn(d)}catch(x){if(x)console.error(x)}b.disabled=false}}
+function form(el,fn){el.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(el));for(const k in d)if(!["name","alias","steps","title"].includes(k))d[k]=latin(d[k]);const b=el.querySelector(".main")||el.querySelector("button");b.disabled=true;try{await fn(d)}catch(x){if(x)console.error(x)}b.disabled=false}}
 function enter(j){me=j;sessionStorage.me=JSON.stringify(j);say("");start()}
 
 async function start(){
  $("#nav").innerHTML="";$("#out").hidden=!me;api("status").then(s=>{if(s.title){$("#who h1").textContent=s.title}}).catch(()=>{});$("#sub").textContent=me?me.name+" · "+{owner:"مالك",prep:"محضّر",cook:"طباخ"}[me.role]:"وصفاتك محفوظة";
- if(!me){const s=await api("status");main.innerHTML=`<form id="f"><h2>${s.setup?"إنشاء حساب المالك":"تسجيل الدخول"}</h2>${s.setup?input("key","مفتاح التهيئة (يطلع بشاشة الخادم)","required"):""}${input("name","اسم المستخدم","required")}${pinput("pin")}<button class="main">دخول</button></form>`;
+ if(!me){const s=await api("status");main.innerHTML=`<form id="f"><h2>${s.setup?"إنشاء حساب المالك":"تسجيل الدخول"}</h2><p class="hint">${s.setup?"أول مرة فقط: اكتب مفتاح التهيئة واختار اسمك ورمزك.":"اكتب اسمك ورمز الدخول اللي أعطاك ياه المالك."}</p>${s.setup?input("key","مفتاح التهيئة (يطلع بشاشة الخادم)","required"):""}${input("name","اسم المستخدم","required")}${pinput("pin")}<button class="main">${s.setup?"أنشئ الحساب وادخل":"دخول"}</button></form>`;
   form($("#f"),async d=>enter(await api(s.setup?"setup":"login",d)));return}
  const tabs=me.role==="owner"?{dash:"لوحة",scan:"مسح",prep:"تحضير",recipes:"وصفات",stock:"مخزن"}:me.role==="prep"?{scan:"مسح",prep:"تحضير"}:{scan:"مسح"};
  $("#nav").innerHTML=Object.entries(tabs).map(([k,t])=>`<button data-t="${k}">${icon(ICONS[k])}${t}</button>`).join("");
  $("#nav").onclick=e=>{const t=e.target.dataset.t;if(t){say("");go(t)}};go(me.role==="owner"?"dash":"scan")}
 const SUB=["users","log","batches","settings","audit"];
-async function go(t){await stop();const nav=SUB.includes(t)?"dash":t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===nav));main.innerHTML="";try{await views[t]();if(SUB.includes(t)){main.insertAdjacentHTML("afterbegin",'<button class="wide" id="back">رجوع للوحة التحكم</button>');$("#back").onclick=()=>go("dash")}}catch(x){if(x)console.error(x)}}
+async function go(t){await stop();const nav=SUB.includes(t)?"dash":t;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===nav));main.innerHTML="";try{await views[t]();if(SUB.includes(t)){main.insertAdjacentHTML("afterbegin",'<button id="back">لوحة التحكم</button>');$("#back").onclick=()=>go("dash")}}catch(x){if(x)console.error(x)}}
 async function stop(){const c=cam;cam=null;if(c){try{await c.stop()}catch{}try{c.clear()}catch{}}}
 const reader=(id="reader")=>{const F=Html5QrcodeSupportedFormats;return new Html5Qrcode(id,{formatsToSupport:[F.CODE_128,F.CODE_39,F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.ITF,F.QR_CODE],verbose:false})};
 async function decode(file){
@@ -105,14 +190,14 @@ async function receive(target){const s=await api("recipes"),found=await scanBarc
  const q=await quantity(found.code,target||owner,b?.pack,s.items);if(!q)return;const r=await api("stockin",q);await go("stock");say("انضاف "+(+r.added.toFixed(1))+" غ للمخزن")}
 
 const views={
-scan(){main.innerHTML=`<div class="card"><h2>امسح باركود الكيس</h2><div class="view"><i></i><div id="reader"></div></div><button class="main" id="live">افتح الكاميرا</button><label class="btn gal">ارفع صورة من الاستوديو<input class="pick" type="file" accept="image/*" hidden></label><form id="f">${input("code","أو اكتب الكود",'dir="ltr" autocomplete="off" required')}<button class="main">تحقق</button></form></div><div id="res"></div>`;
- const check=async code=>{const r=await api("scan",{code});$("#res").innerHTML=`<div class="card res ${r.level}"><h2>${esc(r.status)}</h2><div class="code">${esc(r.code)}</div>${r.steps?`<div><b>${esc(r.alias)}</b> · ${Math.round(r.grams)} غ · صالح لغاية <span class="code">${esc(r.exp)}</span></div><ol>${r.steps.split("\n").filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`;$("#res").scrollIntoView({behavior:"smooth"});navigator.vibrate?.(r.level==="ok"?80:[200,80,200])};
+scan(){main.innerHTML=`<div class="card"><h2>امسح باركود الكيس</h2><div class="view"><i></i><div id="reader"></div></div><button class="main" id="live">${icon(ICONS.scan)} افتح الكاميرا</button><label class="btn gal">ارفع صورة الباركود<input class="pick" type="file" accept="image/*" hidden></label><form id="f">${input("code","أو اكتب الكود المطبوع على الكيس",'dir="ltr" autocomplete="off" required')}<button>تحقق من الكود</button></form></div><div id="res"></div>`;
+ const check=async code=>{const r=await api("scan",{code});$("#res").innerHTML=`<div class="card res flash ${r.level}" role="alert"><h2>${esc(r.status)}</h2><div class="code">${esc(r.code)}</div>${r.steps?`<div class="facts"><span><b>${esc(r.alias)}</b></span><span>${Math.round(r.grams)} غ</span><span>صالح لغاية <span class="code">${esc(r.exp)}</span></span></div><ol>${r.steps.split("\n").filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`;$("#res").scrollIntoView({behavior:"smooth"});navigator.vibrate?.(r.level==="ok"?80:[200,80,200])};
  form($("#f"),d=>check(d.code));
  $("#live").onclick=async()=>{if(!window.Html5Qrcode)return say("ما تحمّلت مكتبة المسح. تأكد من النت.","bad");await stop();try{cam=reader();let done=false;await cam.start({facingMode:"environment"},{fps:10,qrbox:{width:260,height:120}},async c=>{if(done)return;done=true;await stop();check(c).catch(()=>{})})}catch{cam=null;say("الكاميرا ما انفتحت. تحتاج رابط https وإذن الكاميرا. تگدر تكتب الكود.","bad")}};
  main.querySelector(".pick").onchange=e=>pick(e,c=>check(c).catch(()=>{}),t=>say(t,"bad"));
  if(getComputedStyle($("#live")).display!=="none")$("#live").click()},
 async prep(){const[{recipes,items},all]=await Promise.all([api("recipes"),api("batches")]),batches=all.batches.filter(b=>!b.voided).slice(0,30);const it=Object.fromEntries(items.map(i=>[i.id,i]));
- main.innerHTML=`<form id="f"><h2>تحضير خلطة وإنشاء باركود</h2><label>الوصفة<select id="r">${options(recipes.map(r=>[r.id,r.code+" · "+r.name]))}</select></label>${input("mult","عدد الوجبات",'id="m" inputmode="decimal" value="1"')}<div id="w"></div><button class="main">أنشئ الباركود</button></form><div id="label"></div><div class="card"><h2>آخر الدفعات</h2>${batches.map((b,i)=>`<div class="row line"><span class="code">${esc(b.code)}</span><button data-i="${i}">الليبل</button></div>`).join("")||'<div class="muted">بعد ماكو</div>'}</div>`;
+ main.innerHTML=`<form id="f"><h2>تحضير خلطة وإنشاء باركود</h2><label>الوصفة<select id="r">${options(recipes.map(r=>[r.id,r.code+" · "+r.name]))}</select></label>${input("mult","عدد الوجبات",'id="m" inputmode="decimal" value="1"')}<div id="w"></div><button class="main">أنشئ الباركود</button></form><div id="label"></div><div class="card"><h2>آخر الدفعات</h2>${batches.map((b,i)=>`<div class="row line"><span>${dot(b.made)}<b>${esc(b.alias)}</b><br><span class="code muted">${esc(b.code)}</span></span><button data-i="${i}">الليبل</button></div>`).join("")||'<div class="empty">بعد ماكو دفعات. اختار وصفة فوق وأوزن المواد.</div>'}</div>`;
  const weigh=()=>{const r=recipes.find(x=>x.id==$("#r").value),m=Number(latin($("#m").value))||0;$("#w").innerHTML=r?r.ing.map(x=>`<label class="line">${esc(it[x.item]?.name)}: المطلوب ${+(x.g*m).toFixed(1)} غ (±${r.tol}%)<input class="w" data-t="${x.g*m}" data-tol="${r.tol}" inputmode="decimal" placeholder="الوزن الفعلي" required><span></span></label>`).join(""):""};
  $("#r").onchange=$("#m").oninput=weigh;
  $("#w").oninput=e=>{const x=e.target,t=+x.dataset.t,a=Number(latin(x.value)),d=a-t,ok=Math.abs(d)<=t*x.dataset.tol/100+1e-9,s=x.nextElementSibling;s.textContent=ok?"مضبوط":(d<0?"ناقص ":"زايد ")+Math.abs(d).toFixed(1)+" غ";s.className=ok?"ok":"bad"};
@@ -127,18 +212,18 @@ async recipes(){const{recipes,items}=await api("recipes");const names=Object.fro
  edit();main.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{edit(recipes.find(r=>r.id==b.dataset.e));$("#ed").scrollIntoView()});
  main.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!await ask("تحذف الوصفة؟"))return;await api("delrecipe",{id:+b.dataset.d});go("recipes")})},
 async stock(){const{items}=await api("recipes"); const low=items.filter(i=>i.balance<=i.min).length;
- main.innerHTML=`<div class="stats"><div class="card"><span class="muted">المواد</span><b>${items.length}</b></div><div class="card ${low?"bad":"ok"}"><span class="muted">تحتاج شراء</span><b>${low}</b></div></div><button class="main wide" id="rcv">${icon(ICONS.scan)} استلام بمسح الباركود</button><div class="card"><h2>المخزن</h2>${items.map(i=>{const l=i.balance<=i.min,w=Math.min(100,i.balance/Math.max(i.min*4,i.balance&&!i.min?i.balance:1)*100);return `<div class="line"><div class="row"><span><b>${esc(i.name)}</b><br>${+i.balance.toFixed(1)} غ ${l?'<span class="pill bad">قليل</span>':""}</span><span><button data-ed="${i.id}">تعديل</button> <button data-id="${i.id}">استلام</button></span></div><div class="bar ${l?"bad":"ok"}"><i style="width:${w}%"></i></div></div>`}).join("")||'<div class="muted">المخزن فارغ. ضيف أول مادة جوه.</div>'}</div><form id="f"><h2>مادة جديدة</h2>${input("name","اسم المادة","required")}<div class="two">${input("balance","الكمية (غ)",'inputmode="decimal" required')}${input("min","حد التنبيه (غ)",'inputmode="decimal" required')}</div><button class="main">ضيف المادة</button></form><div id="ied"></div>`;
+ main.innerHTML=`<div class="ticket" style="--n:2"><div><span>المواد</span><b>${items.length}</b></div><div class="${low?"bad":""}"><span>تحتاج شراء</span><b>${low}</b></div></div><button class="main wide" id="rcv">${icon(ICONS.scan)} استلام بمسح الباركود</button><div class="card"><h2>المخزن</h2>${items.map(i=>{const l=i.balance<=i.min,w=Math.min(100,i.balance/Math.max(i.min*4,i.balance&&!i.min?i.balance:1)*100);return `<div class="line"><div class="row"><span><b>${esc(i.name)}</b><br>${+i.balance.toFixed(1)} غ ${l?'<span class="pill bad">قليل</span>':""}</span><span><button data-ed="${i.id}">تعديل</button> <button data-id="${i.id}">استلام</button></span></div><div class="bar ${l?"bad":"ok"}"><i style="width:${w}%"></i></div></div>`}).join("")||'<div class="empty">المخزن فارغ. ضيف أول مادة من النموذج تحت.</div>'}</div><form id="f"><h2>مادة جديدة</h2>${input("name","اسم المادة","required")}<div class="two">${input("balance","الكمية (غ)",'inputmode="decimal" required')}${input("min","حد التنبيه (غ)",'inputmode="decimal" required')}</div><button class="main">ضيف المادة</button></form><div id="ied"></div>`;
  const{barcodes}=await api("recipes");main.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>editItem(items.find(i=>i.id==b.dataset.ed),barcodes));
  form($("#f"),async d=>{await api("item",d);go("stock")});
  $("#rcv").onclick=()=>receive().catch(()=>{});
  main.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>receive(items.find(i=>i.id==b.dataset.id)).catch(()=>{}))},
 async users(){const{users}=await api("users");const roles={owner:"مالك",prep:"محضّر",cook:"طباخ"};
- main.innerHTML=`<div class="card"><h2>المستخدمين</h2>${users.map(u=>`<div class="row line"><span>${esc(u.name)} · ${roles[u.role]}${u.active?"":" · موقوف"}</span><span><button data-u="${u.id}">تعديل</button> <button data-p="${u.id}">رمز جديد</button> <button data-o="${u.id}">${u.active?"وقّف":"فعّل"}</button></span></div>`).join("")}</div><form id="f"><h2>مستخدم جديد</h2>${input("name","الاسم","required")}<label>الدور<select name="role"><option value="cook">طباخ (يمسح فقط)</option><option value="prep">محضّر (يشوف المقادير)</option><option value="owner">مالك (كل شي)</option></select></label>${pinput("pin")}<button class="main">أنشئ المستخدم</button></form><div id="ued"></div>`;
+ main.innerHTML=`<div class="card"><h2>المستخدمين</h2>${users.map(u=>`<div class="row line"><span><b>${esc(u.name)}</b> <span class="pill ${u.active?"ok":"bad"}">${roles[u.role]}${u.active?"":" · موقوف"}</span></span><span><button data-u="${u.id}">تعديل</button> <button data-p="${u.id}">رمز جديد</button> <button data-o="${u.id}">${u.active?"وقّف":"فعّل"}</button></span></div>`).join("")}</div><form id="f"><h2>مستخدم جديد</h2>${input("name","الاسم","required")}<label>الدور<select name="role"><option value="cook">طباخ (يمسح فقط)</option><option value="prep">محضّر (يشوف المقادير)</option><option value="owner">مالك (كل شي)</option></select></label>${pinput("pin")}<button class="main">أنشئ المستخدم</button></form><div id="ued"></div>`;
  main.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>editUser(users.find(u=>u.id==b.dataset.u)));
  form($("#f"),async d=>{await api("user",d);await go("users");say("انشأ المستخدم")});
  main.querySelectorAll("[data-o]").forEach(b=>b.onclick=async()=>{await api("toggle",{id:+b.dataset.o});go("users")});
  main.querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{const p=await ask("الرمز الجديد (6 أرقام أو أكثر)",true);if(p){await api("resetpin",{id:+b.dataset.p,pin:latin(p)});say("تغير الرمز")}})},
-async log(){const{log}=await api("log");main.innerHTML=`<div class="card"><h2>سجل المسح</h2>${log.map(l=>`<div class="line"><b>${esc(l.name)}</b> · ${esc(l.status)}<br><span class="code muted">${esc(l.code)}</span> <span class="muted">${new Date(l.at*1000).toLocaleString("en-GB",{timeZone:"Asia/Baghdad"})}</span></div>`).join("")||'<div class="muted">بعد ماكو</div>'}</div>`}
+async log(){const{log}=await api("log");main.innerHTML=`<div class="card"><h2>سجل المسح</h2>${log.map(l=>`<div class="line"><b>${esc(l.name)}</b> · ${esc(l.status)}<br><span class="code muted">${esc(l.code)}</span> <span class="muted">${new Date(l.at*1000).toLocaleString("en-GB",{timeZone:"Asia/Baghdad"})}</span></div>`).join("")||'<div class="empty">بعد ماكو سجلات.</div>'}</div>`}
 };
 const roleOptions=sel=>options([["cook","طباخ (يمسح فقط)"],["prep","محضّر (يشوف المقادير)"],["owner","مالك (كل شي)"]],sel);
 function editItem(i,barcodes){const mine=barcodes.filter(b=>b.item===i.id);
@@ -151,18 +236,19 @@ function editUser(u){$("#ued").innerHTML=`<form id="ef"><h2>تعديل: ${esc(u.
  form($("#ef"),async d=>{await api("edituser",{...d,id:u.id});if(u.name===me.name){me.name=d.name;enter(me)}else{await go("users");say("انحفظ التعديل")}});$("#ued").scrollIntoView()}
 const when=t=>new Date(t*1000).toLocaleString("en-GB",{timeZone:"Asia/Baghdad"});
 Object.assign(views,{
-async dash(){const d=await api("dashboard"),s=d.stats,tile=(t,n,to,c="")=>`<button class="card tile ${c}" data-go="${to}"><span class="muted">${t}</span><b>${n}</b></button>`;
- main.innerHTML=`<div class="stats">${tile("مسحات اليوم",s.scans,"log")}${tile("مرفوضة اليوم",s.rejected,"log",s.rejected?"bad":"ok")}${tile("أكياس صالحة",s.valid,"batches")}${tile("مواد قليلة",d.low.length,"stock",d.low.length?"bad":"ok")}</div>
- <div class="card"><h2>التنبيهات</h2>${d.low.map(i=>`<div class="line"><span class="pill bad">قليل</span> ${esc(i.name)}: ${+i.balance.toFixed(1)} غ</div>`).join("")}${d.expiring.map(b=>`<div class="line"><span class="pill warn">قرب ينتهي</span> ${esc(b.alias)} <span class="code">${esc(b.code)}</span> بتاريخ <span class="code">${esc(b.exp)}</span></div>`).join("")}${d.low.length||d.expiring.length?"":'<div class="muted">ماكو تنبيهات</div>'}</div>
- <div class="card"><h2>الإدارة</h2><div class="two">${[["users","المستخدمين ("+s.users+")"],["recipes","الوصفات ("+s.recipes+")"],["stock","المخزن ("+s.items+")"],["batches","الدفعات"],["log","سجل المسح"],["audit","سجل التعديلات"],["settings","الإعدادات"],["prep","دفعة جديدة"]].map(([k,t])=>`<button data-go="${k}">${t}</button>`).join("")}</div></div>`;
+async dash(){const d=await api("dashboard"),s=d.stats,cell=(t,n,to,bad)=>`<button class="${bad?"bad":""}" data-go="${to}"><span>${t}</span><b>${n}</b></button>`;
+ const links=[["prep","دفعة جديدة",""],["batches","الدفعات",s.valid+" صالحة"],["recipes","الوصفات",s.recipes],["stock","المخزن",s.items+" مادة"],["users","المستخدمين",s.users],["log","سجل المسح",""],["audit","سجل التعديلات",""],["settings","الإعدادات والنسخة الاحتياطية",""]];
+ main.innerHTML=`<div class="ticket" style="--n:4">${cell("مسحات اليوم",s.scans,"log")}${cell("مرفوضة اليوم",s.rejected,"log",s.rejected)}${cell("أكياس صالحة",s.valid,"batches")}${cell("مواد قليلة",d.low.length,"stock",d.low.length)}</div>
+ <div class="card"><h2>التنبيهات</h2>${d.low.map(i=>`<div class="line alert"><span class="pill bad">قليل</span><span>${esc(i.name)}: ${+i.balance.toFixed(1)} غ</span></div>`).join("")}${d.expiring.map(b=>`<div class="line alert"><span class="pill warn">قرب ينتهي</span><span>${esc(b.alias)} بتاريخ <span class="code">${esc(b.exp)}</span></span></div>`).join("")}${d.low.length||d.expiring.length?"":'<div class="empty">كل شي تمام. ماكو مواد قليلة ولا أكياس قربت تنتهي.</div>'}</div>
+ <div class="card"><h2>الإدارة</h2><div class="menu">${links.map(([k,t,n])=>`<button data-go="${k}">${icon(ICONS[k])}${t}${n!==""?`<em>${n}</em>`:""}</button>`).join("")}</div></div>`;
  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))},
-async batches(){const{batches}=await api("batches");main.innerHTML=`<div id="label"></div><div class="card"><h2>الدفعات</h2>${batches.map((b,i)=>`<div class="line"><div><b>${esc(b.alias)}</b> · ${Math.round(b.grams)} غ ${b.voided?'<span class="pill bad">ملغى</span>':""}</div><div class="code">${esc(b.code)}</div><div class="row"><span class="muted">ينتهي <span class="code">${esc(b.exp)}</span></span>${b.voided?"":`<span><button data-l="${i}">الليبل</button> <button data-v="${i}">ألغِ</button></span>`}</div></div>`).join("")||'<div class="muted">بعد ماكو دفعات</div>'}</div>`;
+async batches(){const{batches}=await api("batches");main.innerHTML=`<div id="label"></div><div class="card"><h2>الدفعات</h2>${batches.map((b,i)=>`<div class="line"><div>${dot(b.made)}<b>${esc(b.alias)}</b> · ${Math.round(b.grams)} غ ${b.voided?'<span class="pill bad">ملغى</span>':""}</div><div class="code">${esc(b.code)}</div><div class="row"><span class="muted">ينتهي <span class="code">${esc(b.exp)}</span></span>${b.voided?"":`<span><button data-l="${i}">الليبل</button> <button data-v="${i}">ألغِ</button></span>`}</div></div>`).join("")||'<div class="empty">بعد ماكو دفعات. سوّ أول دفعة من صفحة التحضير.</div>'}</div>`;
  main.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>label(batches[x.dataset.l]));
  main.querySelectorAll("[data-v]").forEach(x=>x.onclick=async()=>{if(!await ask("تلغي هذا الكيس؟ ما ترجع المواد للمخزن تلقائياً."))return;await api("void",{code:batches[x.dataset.v].code});go("batches")})},
 async settings(){const s=await api("settings");main.innerHTML=`<form id="f"><h2>الإعدادات</h2>${input("title","اسم المطعم أو التطبيق",`value="${esc(s.title)}" required`)}${input("warnDays","نبّهني قبل انتهاء الكيس (أيام)",`value="${esc(s.warnDays)}" inputmode="numeric" required`)}${input("sessionHours","مدة بقاء تسجيل الدخول (ساعات)",`value="${esc(s.sessionHours)}" inputmode="numeric" required`)}<button class="main">احفظ الإعدادات</button></form><div class="card" id="export"><h2>نسخة احتياطية</h2><div class="muted">الملف بيه الوصفات السرية. احفظه بمكان آمن.</div><button id="exp">نزّل النسخة</button></div>`;
  form($("#f"),async d=>{await api("savesettings",d);$("#who h1").textContent=d.title;say("انحفظت الإعدادات")});
  $("#exp").onclick=async()=>{const data=await api("export"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="kitchen-backup.json";a.click()}},
-async audit(){const{audit}=await api("audit");main.innerHTML=`<div class="card"><h2>سجل التعديلات</h2>${audit.map(a=>`<div class="line"><b>${esc(a.name)}</b> · ${esc(a.what)}<br><span class="muted code">${when(a.at)}</span></div>`).join("")||'<div class="muted">بعد ماكو</div>'}</div>`}
+async audit(){const{audit}=await api("audit");main.innerHTML=`<div class="card"><h2>سجل التعديلات</h2>${audit.map(a=>`<div class="line"><b>${esc(a.name)}</b> · ${esc(a.what)}<br><span class="muted code">${when(a.at)}</span></div>`).join("")||'<div class="empty">بعد ماكو سجلات.</div>'}</div>`}
 });
 function label(b){$("#label").innerHTML='<div class="card"><canvas id="lbl"></canvas><button class="main" id="print">اطبع</button><button id="dl">نزّل صورة</button></div>';
  const c=$("#lbl"),bar=document.createElement("canvas");if(window.JsBarcode)JsBarcode(bar,b.code,{format:"CODE128",height:90,width:2,margin:10});
